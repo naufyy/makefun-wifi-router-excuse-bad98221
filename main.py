@@ -1,16 +1,18 @@
+"""The Baby Monitor Divorce: a router excuse in one line."""
+
 import os
 
 ENTRY = (
-    "I didn't lose your call; I traded it at 2:13 a.m. for one quiet "
-    "minute without the smart fridge asking about oat milk."
+    "My 2.4GHz band met your neighbor's baby monitor at 21:17, "
+    "they started screaming over each other, and your call chose the divorce."
 )
 
 
-def main():
-    out_dir = "/output" if os.path.isdir("/output") else "output"
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+def main() -> None:
+    assert 1 <= len(ENTRY) <= 160
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
 
 
 if __name__ == "__main__":
